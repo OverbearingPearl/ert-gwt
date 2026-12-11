@@ -44,8 +44,10 @@ outputs:
 runs:
   using: composite
   steps:
-    - uses: ./.github/actions/setup-emacs
-
+    # No Emacs here on purpose: every step below is curl and jq, and the
+    # package that ships Emacs is not in every runner image's apt sources.
+    # Needing it only to print a version line took the whole workflow down.
+    #
     # The recipe file is the earliest public signal that MELPA accepted the
     # package: the pull request is merged, and the next build publishes it.
     # melpa.org is later and noisier -- the archive lags, and a package with
